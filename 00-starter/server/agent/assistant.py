@@ -33,6 +33,11 @@ def stream_model(messages: list[AnyMessage]) -> Iterator[dict]:
             yield {"type": "token", "text": chunk.text}
     print(f"[{tokens_in} tokens in]", flush=True)
 
+# Every Markdown document, one after another, in one long text.
+def all_documents() -> str:
+    paths = sorted(DOCUMENTS.glob("*.md"))
+    return "\n\n".join(path.read_text() for path in paths)
+
 
 def answer(question: str, employee: Employee, history: list[dict]) -> Iterator[dict]:
     return stream_model(
